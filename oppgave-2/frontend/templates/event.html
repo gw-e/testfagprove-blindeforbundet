@@ -1,0 +1,125 @@
+{% extends "index.html" %}
+
+{% block content %}
+
+<div class="page-scroll">
+    <div class="event-header">
+        <h1 style="margin: 0;">{{ event.title }}</h1>
+    </div>
+    <div class="page">
+        <div class="page-section">
+            <a href="#register-header" class="register-btn">Gå til Påmelding</a>
+            <p class="register-btn-lable">Trykk her eller bla ned til påmelding :)</p>
+        </div>
+        <div class="page-section">
+            <div class="page-card info-card">
+                <div class="col">
+                    <span class="header">Start og slutt</span>
+                    <div class="content">
+                        <span>{{ event.start_date.strftime('%d.%m.%Y %H:%M') }} -</span>
+                        <span>{{ event.end_date.strftime('%d.%m.%Y %H:%M') }}</span>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <span class="header">Påmeldingsfrist</span>
+                    <div class="content">
+                        <span>{{ event.deadline.strftime('%d.%m.%Y %H:%M') }}</span>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <span class="header">Sted</span>
+                    <div class="content">
+                        <span>{{ event.place }}</span>
+                        <span>{{ event.address }}</span>
+                    </div>
+                </div>
+
+                <div class="col">
+                    <span class="header">Arrangør</span>
+                    <div class="content">
+                        <span>{{ event.organizer }}</span>
+                        <span>tlf: {{ event.contact_tlf }}</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="page-card info-card">
+                <div class="col">
+                    <span class="header">Påmeldte</span>
+                    <div class="content">
+                        {% if event.spots %}
+                        <span>{{ event.registered }} av {{ event.spots }}</span>
+                        {% else %}
+                        <span>{{ event.registered }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="col">
+                    <span class="header">Aldersgrense</span>
+                    <div class="content">
+                        {% if not event.age_limit_max and event.age_limit_min %}
+                        <span>{{ event.age_limit_min }} år</span>
+
+                        {% elif not event.age_limit_min and event.age_limit_max %}
+                        <span>Under {{ event.age_limit_max }} år</span>
+
+                        {% elif event.age_limit_min and event.age_limit_max %}
+                        <span>{{ event.age_limit_min }} - {{ event.age_limit_max }} år</span>
+
+                        {% else %}
+                        <span>Ingen</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="page-section">
+            <h2>Praktisk Info</h2>
+            <div class="event-info-text">
+                {{ event.info_text }}
+            </div>
+
+        </div>
+    </div>
+    <div class="event-register" id="register-header">
+        <div class="register-wrapper">
+            <div class="register">
+                <h1>Påmelding</h1>
+                <form action="/events/{{ event.id }}/register" method="post">
+                    <div class="row">
+                        <div class="form flex">
+                            <label for="register-name">Navn*</label>
+                            <input type="text" id="register-name" name="name" placeholder="Skriv inn fullt navn"
+                                required>
+                        </div>
+                        <div class="form age">
+                            <label for="register-age">Alder*</label>
+                            <input type="number" id="register-age" name="age" placeholder="År" required>
+                        </div>
+                    </div>
+
+                    <div class="form email">
+                        <label for="register-email">E-post*</label>
+                        <input type="email" id="register-email" name="email" placeholder="Skriv inn e-postadresse"
+                            required>
+                    </div>
+
+                    <div class="form info">
+                        <label for="register-additional-info">Spesielle hensyn eller behov?</label>
+                        <textarea id="register-additional-info" name="additional_info" rows="4" cols="50"
+                            placeholder="Skriv inn evt. tilleggsinformasjon"></textarea>
+                    </div>
+                    <div class="form btns">
+                        <button type="submit">Meld på</button>
+                        <button type="reset" class="avbryt">Avbryt</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

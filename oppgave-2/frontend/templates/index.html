@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/upcoming_events.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', path='css/event.css') }}">
+</head>
+
+<body>
+    <nav>
+        <a href="/">
+            <img src="https://www.blindeforbundet.no/_next/static/media/NBF_Logo_Gul_NEG.6d0d4a64.png"
+                alt="Norges Blindeforbun" class="logo">
+        </a>
+    </nav>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+</body>
+
+</html>

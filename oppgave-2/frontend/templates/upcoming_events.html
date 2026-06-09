@@ -1,0 +1,39 @@
+{% extends "index.html" %}
+
+{% block content %}
+
+<div class="page-scroll">
+    <div class="page">
+        <div class="page-section">
+            <h1>Kommende arrangementer</h1>
+        </div>
+
+        <div class="page-section">
+            {% for event in events %}
+            <div class="event-wrapper">
+                <a href="/events/{{ event.id }}" class="page-card event-card">
+                    <div class="box">
+                        <span class="month">{{ event.start_date.strftime('%b').upper() }}</span>
+                        <span class="day">{{ event.start_date.strftime('%d') }}.</span>
+                    </div>
+                    <div class="event">
+                        <div class="event-info">
+                            <span class="title">{{ event.title }}</span>
+                            <span class="time-place">
+                                kl.{{ event.start_date.strftime('%H:%M') }}, {{ event.place }}
+                            </span>
+                        </div>
+                        <div class="event-action">
+                            <span>></span>
+                        </div>
+                    </div>
+                </a>
+            </div>
+            {% endfor %}
+
+        </div>
+    </div>
+</div>
+
+
+{% endblock %}

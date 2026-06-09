@@ -1,0 +1,212 @@
+.event-header {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: black;
+    padding: 5rem 1rem;
+    gap: 10px;
+}
+
+.event-header .title {
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.register-btn {
+    padding: 1rem;
+    margin-top: 1rem;
+    display: block;
+    text-align: center;
+    border: none;
+    border-radius: 50px;
+
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    color: black;
+
+    background-color: #FFDD00;
+
+    cursor: pointer;
+}
+
+.register-btn:hover {
+    background-color: #FFC100;
+}
+
+.register-btn-lable {
+    font-size: 20px;
+    text-align: center;
+}
+
+.page-card.info-card {
+    margin-bottom: 1.5rem;
+
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+
+    border-radius: 1rem;
+}
+
+.info-card .row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.info-card .col {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    padding: 0.5rem 1rem;
+    font-size: 20px;
+}
+
+.info-card .col .header {
+    font-weight: bold;
+}
+
+.info-card .col .content {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+}
+
+.event-info-text {
+    font-size: 20px;
+    padding-bottom: 1rem;
+}
+
+
+.event-register {
+    margin-top: auto;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+
+    background-color: black;
+}
+
+.event-register .register-wrapper {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    max-width: 800px;
+    min-width: 0;
+}
+
+.event-register .register {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    gap: 1rem;
+
+    font-size: 20px;
+}
+
+.event-register .register form {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.event-register .register .row {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.event-register .register .form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.event-register .register .form.flex {
+    flex: 1;
+}
+
+.event-register .register input,
+textarea {
+    display: block;
+    padding: 10px;
+    outline: none;
+    border: solid 2px rgba(255, 255, 255, 0.1);
+    border-radius: 0.5rem;
+    background-color: transparent;
+    color: white;
+    font-size: 20px;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.event-register .register input:focus,
+textarea:focus {
+    border: solid 2px #FFDD00;
+}
+
+.event-register .register .form.name input {
+    min-width: 300px;
+}
+
+.event-register .register .form.age input {
+    width: 60px;
+}
+
+.event-register .register label {
+    padding-left: 2px;
+}
+
+.event-register .register .form.btns {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1rem;
+}
+
+.event-register .register .form.btns button {
+    padding: 1rem 2rem;
+    margin-top: 1rem;
+    width: 100%;
+    border: none;
+    border-radius: 50px;
+
+    font-size: 20px;
+    font-weight: bold;
+
+    background-color: #FFDD00;
+
+    cursor: pointer;
+}
+
+.event-register .register .form.btns button:hover {
+    background-color: #FFC100;
+}
+
+.event-register .register .form.btns button.avbryt {
+    padding: 1rem 2rem;
+    width: 100%;
+
+    margin: 0;
+    border: none;
+    border-radius: 50px;
+
+    font-size: 20px;
+    font-weight: normal;
+
+    background-color: transparent;
+    background-color: #191919;
+    color: #fff;
+
+    cursor: pointer;
+}
+
+.event-register .register .form.btns button.avbryt:hover {
+    background-color: rgba(255, 255, 255, 0.08);
+}
